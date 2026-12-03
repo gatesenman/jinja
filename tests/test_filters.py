@@ -178,6 +178,13 @@ class TestFilter:
         assert t.render() == "    jinja"
         t = env.from_string('{{ "jinja"|indent(blank=true) }}')
         assert t.render() == "jinja"
+        # first=True should still honor blank=False when the value is empty.
+        t = env.from_string("{% filter indent(4, first=True) %}{% endfilter %}")
+        assert t.render() == ""
+        t = env.from_string('{{ ""|indent(first=true) }}')
+        assert t.render() == ""
+        t = env.from_string('{{ ""|indent(first=true, blank=true) }}')
+        assert t.render() == "    "
 
     def test_indent_markup_input(self, env):
         """

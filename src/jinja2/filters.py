@@ -860,7 +860,9 @@ def do_indent(
                 indention + line if line else line for line in lines
             )
 
-    if first:
+    # Honor blank=False for a completely empty value: first=True must not
+    # turn "" into a line of only indentation.
+    if first and (blank or rv):
         rv = indention + rv
 
     return rv
